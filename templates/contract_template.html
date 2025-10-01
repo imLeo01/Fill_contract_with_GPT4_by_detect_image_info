@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Hợp đồng</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="doc">
+    <h2>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</h2>
+    <h3>Độc lập - Tự do - Hạnh phúc</h3>
+    <h2 style="margin-top:18px;">HỢP ĐỒNG MUA BÁN XE</h2>
+
+    <p>Hôm nay, ngày .... tháng .... năm ...., chúng tôi gồm:</p>
+
+    <h4>BÊN BÁN (A):</h4>
+    <p><b>Họ tên:</b> {{ seller.ho_ten }}</p>
+    <p><b>Số CCCD:</b> {{ seller.so_cccd }} &nbsp; <b>Ngày cấp:</b> {{ seller.ngay_cap }}</p>
+    <p><b>Nơi thường trú:</b> {{ seller.thuong_tru }}</p>
+
+    <h4>BÊN MUA (B):</h4>
+    <p><b>Họ tên:</b> {{ buyer.ho_ten }}</p>
+    <p><b>Số CCCD:</b> {{ buyer.so_cccd }} &nbsp; <b>Ngày cấp:</b> {{ buyer.ngay_cap }}</p>
+    <p><b>Nơi thường trú:</b> {{ buyer.thuong_tru }}</p>
+
+    <h4>ĐẶC ĐIỂM XE</h4>
+    <p><b>Biển số:</b> {{ xe.bien_so }}</p>
+    <p><b>Loại xe:</b> {{ xe.loai_xe }} - <b>Nhãn hiệu:</b> {{ xe.nhan_hieu }}</p>
+    <p><b>Màu sơn:</b> {{ xe.mau_son }} - <b>Dung tích:</b> {{ xe.dung_tich }}</p>
+    <p><b>Số máy:</b> {{ xe.so_may }} - <b>Số khung:</b> {{ xe.so_khung }}</p>
+
+    <div class="signs">
+      <div>
+        <p><b>BÊN A</b></p>
+        <p>(ký, ghi rõ họ tên)</p>
+      </div>
+      <div>
+        <p><b>BÊN B</b></p>
+        <p>(ký, ghi rõ họ tên)</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

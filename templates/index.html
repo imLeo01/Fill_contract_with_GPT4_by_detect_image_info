@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>OCR CCCD → Hợp đồng mua bán xe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .wrap { max-width: 900px; margin: auto; }
+    .card { background: white; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .preview-img { max-width: 200px; border: 1px solid #ddd; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    table th, table td { border: 1px solid #ccc; padding: 6px 10px; }
+    table th { background: #eee; text-align: left; }
+    .btn { padding: 10px 20px; background: #007bff; border: none; color: white; border-radius: 5px; cursor: pointer; }
+    .btn:hover { background: #0056b3; }
+    .two-col { display: flex; gap: 20px; }
+    .two-col > div { flex: 1; }
+    .contract-preview img { max-width: 100%; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>OCR CCCD & Tạo hợp đồng mua bán xe</h1>
+
+    <!-- Upload form -->
+    <div class="card">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="two-col">
+          <div>
+            <h3>Ảnh CCCD Bên bán</h3>
+            <input type="file" name="seller_file" accept="image/*">
+          </div>
+          <div>
+            <h3>Ảnh CCCD Bên mua</h3>
+            <input type="file" name="buyer_file" accept="image/*">
+          </div>
+        </div>
+        <div style="margin-top:15px;">
+          <button type="submit" class="btn">Upload & OCR</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Seller preview -->
+    {% if seller %}
+    <div class="card">
+      <h3>Thông tin bên bán</h3>
+      {% if seller_img %}
+        <img src="data:image/jpeg;base64,{{ seller_img }}" class="preview-img">
+      {% endif %}
+      <table>
+        <tr><th>Họ tên</th><td>{{ seller.get('ho_ten','') }}</td></tr>
+        <tr><th>Số CCCD</th><td>{{ seller.get('so_cccd','') }}</td></tr>
+        <tr><th>Ngày sinh</th><td>{{ seller.get('ngay_sinh','') }}</td></tr>
+        <tr><th>Ngày cấp</th><td>{{ seller.get('ngay_cap','') }}</td></tr>
+        <tr><th>Thường trú</th><td>{{ seller.get('thuong_tru','') }}</td></tr>
+      </table>
+    </div>
+    {% endif %}
+
+    <!-- Buyer preview -->
+    {% if buyer %}
+    <div class="card">
+      <h3>Thông tin bên mua</h3>
+      {% if buyer_img %}
+        <img src="data:image/jpeg;base64,{{ buyer_img }}" class="preview-img">
+      {% endif %}
+      <table>
+        <tr><th>Họ tên</th><td>{{ buyer.get('ho_ten','') }}</td></tr>
+        <tr><th>Số CCCD</th><td>{{ buyer.get('so_cccd','') }}</td></tr>
+        <tr><th>Ngày sinh</th><td>{{ buyer.get('ngay_sinh','') }}</td></tr>
+        <tr><th>Ngày cấp</th><td>{{ buyer.get('ngay_cap','') }}</td></tr>
+        <tr><th>Thường trú</th><td>{{ buyer.get('thuong_tru','') }}</td></tr>
+      </table>
+    </div>
+    {% endif %}
+
+    <!-- Vehicle preview -->
+    {% if xe %}
+    <div class="card">
+      <h3>Thông tin xe</h3>
+      <table>
+        <tr><th>Biển số</th><td>{{ xe.get('bien_so','') }}</td></tr>
+        <tr><th>Loại xe</th><td>{{ xe.get('loai','') }}</td></tr>
+        <tr><th>Màu</th><td>{{ xe.get('mau','') }}</td></tr>
+        <tr><th>Số máy</th><td>{{ xe.get('so_may','') }}</td></tr>
+        <tr><th>Số khung</th><td>{{ xe.get('so_khung','') }}</td></tr>
+      </table>
+    </div>
+    {% endif %}
+
+    <!-- Contract button -->
+    {% if seller and buyer and xe %}
+    <div class="card" style="text-align:center;">
+      <form method="POST" action="{{ url_for('render_contract') }}">
+        <input type="hidden" name="seller" value='{{ seller_json|safe }}'>
+        <input type="hidden" name="buyer" value='{{ buyer_json|safe }}'>
+        <input type="hidden" name="xe" value='{{ xe_json|safe }}'>
+        <button type="submit" class="btn">Hiện hợp đồng</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <!-- Hiển thị hợp đồng đã điền -->
+    {% if contract_html %}
+    <div class="card contract-preview">
+      <h3>Hợp đồng đã điền</h3>
+      <div style="background:white; padding:20px; border:1px solid #ccc;">
+        {{ contract_html | safe }}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</body>
+</html>
